@@ -1,0 +1,12 @@
+{% extends "homepage.html" %}
+
+{% block title %}
+    Perfil FakePinterest: {{ usuario }}
+{% endblock %}
+
+{% block body %}
+    <body>
+        <h1>Perfil do Usuário: {{usuario}}</h1>
+        <a href="{{ url_for('homepage') }}">Voltar para a Página Inicial</a>
+    </body>
+{% endblock %}
