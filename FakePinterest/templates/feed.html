@@ -1,0 +1,29 @@
+{% extends "homepage.html" %}
+
+{% block body %}
+    <body>
+        <div class="container">
+            {% include 'navbar.html' %}
+
+            <h1>Feed de Fotos</h1>
+            
+            <div class="conteudo">
+                {% for foto in fotos %}
+
+                    <a href="{{ url_for('perfil', id_usuario=foto.usuario.id) }}">
+                        <div class="bloco-imagem">
+                            <img src="{{ url_for('static', filename='fotos_posts/' ~ foto.imagem) }}" />
+                        </div>
+                    </a>
+
+                {% else %}
+
+                    <div class="bloco-imagem">
+                        <img src="{{ url_for('static', filename='fotos_posts/default.png')}}" />
+                    </div>
+                
+                {% endfor %}
+            </div>
+        </div>
+    </body>
+{% endblock %}
